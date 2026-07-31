@@ -13,6 +13,7 @@ import { initSecretHeart } from './secret-heart.js';
 import { initLightbox } from './lightbox.js';
 import { initImageLoader } from './image-loader.js';
 import { initGSAPAnimations } from './gsap-animations.js';
+import { initProposalSection } from './proposal.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
     initLenis();
@@ -41,6 +42,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     initRelationshipCounter();
     initSecretHeart();
+    initProposalSection();
     initGSAPAnimations();
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
