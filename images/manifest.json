@@ -1,0 +1,51 @@
+[
+  {
+    "filename": "IMG_20260617_235342_691.jpg",
+    "path": "images/IMG_20260617_235342_691.jpg",
+    "width": 971,
+    "height": 1255,
+    "aspectRatio": "portrait"
+  },
+  {
+    "filename": "IMG_20260628_211101684_HDR.jpg",
+    "path": "images/IMG_20260628_211101684_HDR.jpg",
+    "width": 3264,
+    "height": 2448,
+    "aspectRatio": "landscape"
+  },
+  {
+    "filename": "IMG_20260712_143432348_HDR.jpg",
+    "path": "images/IMG_20260712_143432348_HDR.jpg",
+    "width": 4096,
+    "height": 2304,
+    "aspectRatio": "landscape"
+  },
+  {
+    "filename": "IMG_20260712_172123774_HDR.jpg",
+    "path": "images/IMG_20260712_172123774_HDR.jpg",
+    "width": 4160,
+    "height": 2340,
+    "aspectRatio": "landscape"
+  },
+  {
+    "filename": "KAPI_Motorola_260628084423790.jpg",
+    "path": "images/KAPI_Motorola_260628084423790.jpg",
+    "width": 1462,
+    "height": 1096,
+    "aspectRatio": "landscape"
+  },
+  {
+    "filename": "Screenshot 2026-07-30 163001.png",
+    "path": "images/Screenshot 2026-07-30 163001.png",
+    "width": 431,
+    "height": 375,
+    "aspectRatio": "landscape"
+  },
+  {
+    "filename": "Snapchat-1753611111.jpg",
+    "path": "images/Snapchat-1753611111.jpg",
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": "portrait"
+  }
+]

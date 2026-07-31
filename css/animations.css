@@ -1,0 +1,91 @@
+/* ==========================================
+   KEYFRAMES & GLOBAL ANIMATIONS
+   ========================================== */
+
+/* Floating Heart Animation */
+@keyframes floatUp {
+    0% {
+        transform: translate(-50%, 0) scale(0.6) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(calc(-50% + (var(--drift-x, 0px))), -60px) scale(1.1) rotate(var(--rot, 15deg));
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(calc(-50% + (var(--drift-x, 0px) * 1.5)), -120px) scale(0.8) rotate(calc(var(--rot, 15deg) * 2));
+        opacity: 0;
+    }
+}
+
+/* Soft Glow Pulse */
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 77, 141, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(255, 77, 141, 0.5), 0 0 10px rgba(201, 167, 255, 0.4);
+    }
+}
+
+/* Gentle Bounce for Chevron */
+@keyframes bounceVertical {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(10px);
+    }
+    60% {
+        transform: translateY(5px);
+    }
+}
+
+/* Shimmer Highlight */
+@keyframes textShimmer {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Toast Slide In */
+@keyframes toastSlideIn {
+    0% {
+        transform: translateX(-50%) translateY(100px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes toastSlideOut {
+    0% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) translateY(100px);
+        opacity: 0;
+    }
+}
+
+/* Heart Burst Secret */
+@keyframes heartPop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.35);
+    }
+    100% {
+        transform: scale(1);
+    }
+}

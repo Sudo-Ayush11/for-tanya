@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanya × Ayush ❤️</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#08090F">
+    <meta name="description" content="A cinematic, luxury universe built for Tanya.">
+    <link rel="icon" href="images/favicon.png" type="image/png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Remix Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- CSS Modules -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/sections/intro.css">
+    <link rel="stylesheet" href="css/sections/hero.css">
+    <link rel="stylesheet" href="css/sections/story.css">
+    <link rel="stylesheet" href="css/sections/memories.css">
+    <link rel="stylesheet" href="css/sections/gallery.css">
+    <link rel="stylesheet" href="css/sections/letters.css">
+    <link rel="stylesheet" href="css/sections/counter.css">
+    <link rel="stylesheet" href="css/sections/future.css">
+    <link rel="stylesheet" href="css/sections/secret.css">
+    <link rel="stylesheet" href="css/sections/ending.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/spotify-player.css">
+</head>
+<body>
+
+    <!-- ===================================================== -->
+    <!-- 4.1 CINEMATIC INTRO -->
+    <!-- ===================================================== -->
+    <div id="intro">
+        <div class="intro-content">
+            <div id="introStep1" class="intro-text-step">
+                "There are more than 8 billion people in the world."
+            </div>
+            <div id="introStep2" class="intro-text-step">
+                "I'm really glad I found you."
+            </div>
+
+            <!-- SVG Heart Constellation -->
+            <div class="constellation-wrapper">
+                <svg class="constellation-svg" viewBox="0 0 100 100">
+                    <path class="constellation-path" d="M 50,30 C 50,15 20,15 20,35 C 20,55 50,78 50,78 C 50,78 80,55 80,35 C 80,15 50,15 50,30 Z" />
+                    <circle class="constellation-star" cx="50" cy="30" r="2" />
+                    <circle class="constellation-star" cx="20" cy="35" r="1.8" />
+                    <circle class="constellation-star" cx="50" cy="78" r="2.2" />
+                    <circle class="constellation-star" cx="80" cy="35" r="1.8" />
+                </svg>
+            </div>
+
+            <div class="intro-title-wrapper">
+                <h1 class="intro-names">Tanya × Ayush</h1>
+                <p class="intro-date">21 June</p>
+                <button id="introCtaBtn" class="intro-cta-btn">
+                    Touch To Begin <i class="ri-arrow-right-line"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Starfield & Overlay -->
+    <canvas id="starsCanvas"></canvas>
+    <div class="bg-gradient-overlay"></div>
+
+    <!-- Desktop Cursor Glow -->
+    <div id="cursorGlow" class="cursor-glow"></div>
+    <div id="cursorDot" class="cursor-dot"></div>
+
+    <!-- Audio Element -->
+    <audio id="bgAudio" preload="auto">
+        <source src="audio/Lauv - I Like Me Better [Official Audio].mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Spotify-style Bottom Player Bar -->
+    <div id="spotifyPlayerBar" class="spotify-player-bar">
+        <!-- 1. Left Track Info -->
+        <div class="spotify-track-info">
+            <div class="spotify-album-cover-wrapper">
+                <img id="playerThumb" class="spotify-album-cover" src="images/Snapchat-1753611111.jpg" alt="Album Cover" onerror="this.src='images/hero.jpg'">
+            </div>
+            <div class="spotify-track-details">
+                <span id="playerTitle" class="spotify-track-title">I Like Me Better</span>
+                <span id="playerArtist" class="spotify-track-artist">Lauv</span>
+            </div>
+            <button id="playerLikeBtn" class="spotify-like-btn" aria-label="Save to Favorite Songs">
+                <i class="ri-heart-line"></i>
+            </button>
+        </div>
+
+        <!-- 2. Center Playback Controls & Seekbar -->
+        <div class="spotify-center-controls">
+            <div class="spotify-buttons-row">
+                <button id="playerShuffleBtn" class="spotify-icon-btn" aria-label="Shuffle Playlist"><i class="ri-shuffle-line"></i></button>
+                <button id="playerPrevBtn" class="spotify-icon-btn" aria-label="Previous Track"><i class="ri-skip-back-fill"></i></button>
+                <button id="musicToggleBtn" class="spotify-play-pause-btn" aria-label="Play or Pause">
+                    <i id="musicToggleIcon" class="ri-play-fill"></i>
+                </button>
+                <button id="playerNextBtn" class="spotify-icon-btn" aria-label="Next Track"><i class="ri-skip-forward-fill"></i></button>
+                <button id="playerRepeatBtn" class="spotify-icon-btn" aria-label="Repeat Mode"><i class="ri-repeat-line"></i></button>
+            </div>
+            <div class="spotify-seek-row">
+                <span id="playerCurrentTime" class="spotify-time">0:00</span>
+                <div class="spotify-slider-container">
+                    <input id="playerSeekSlider" class="spotify-slider" type="range" min="0" max="100" value="0">
+                    <div id="playerSeekProgress" class="spotify-slider-progress" style="width: 0%;"></div>
+                </div>
+                <span id="playerTotalDuration" class="spotify-time">0:00</span>
+            </div>
+        </div>
+
+        <!-- 3. Right Volume & Playlist Controls -->
+        <div class="spotify-right-controls">
+            <div class="spotify-volume-wrapper">
+                <button id="playerVolumeBtn" class="spotify-icon-btn" aria-label="Toggle Mute">
+                    <i id="playerVolumeIcon" class="ri-volume-up-fill"></i>
+                </button>
+                <div class="spotify-slider-container spotify-volume-slider">
+                    <input id="playerVolumeSlider" class="spotify-slider" type="range" min="0" max="100" value="80">
+                    <div id="playerVolumeProgress" class="spotify-slider-progress" style="width: 80%;"></div>
+                </div>
+            </div>
+            <button id="openPlaylistBtn" class="spotify-playlist-btn" aria-label="Open Playlist Drawer">
+                <i class="ri-playlist-2-fill"></i>
+                <span>Queue</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Spotify Playlist Drawer Modal -->
+    <div id="spotifyPlaylistModal" class="spotify-modal-overlay">
+        <div class="spotify-modal-container">
+            <div class="spotify-modal-header">
+                <div class="spotify-modal-title-group">
+                    <i class="ri-spotify-fill spotify-modal-icon"></i>
+                    <div>
+                        <h3 class="spotify-modal-title">Our Romantic Playlist</h3>
+                        <p class="spotify-modal-subtitle">Handpicked songs for us • 4 tracks</p>
+                    </div>
+                </div>
+                <button id="closePlaylistBtn" class="spotify-modal-close" aria-label="Close Playlist">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div id="spotifyTrackList" class="spotify-track-list">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-brand">A × T</div>
+        <div class="navbar-links">
+            <a href="#hero">Home</a>
+            <a href="#story">Story</a>
+            <a href="#memories">Memories</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#letters">Letters</a>
+            <a href="#counter">Counter</a>
+            <a href="#future">Future</a>
+        </div>
+    </nav>
+
+    <!-- ===================================================== -->
+    <!-- 4.2 HERO SECTION -->
+    <!-- ===================================================== -->
+    <section id="hero">
+        <div class="hero-bg-wrapper">
+            <img id="heroBgImg" class="hero-bg-img" src="" alt="Ayush & Tanya">
+        </div>
+        <div class="hero-gradient-overlay"></div>
+
+        <div class="hero-content">
+            <span class="hero-tag">For Tanya ❤️</span>
+            <h1 class="hero-title">For the girl who quietly became my favorite person.</h1>
+            <p class="hero-subtitle">This isn't just another website. It's a collection of moments, memories, little pieces of my heart, and everything I wanted you to know.</p>
+            <div class="hero-buttons">
+                <a href="#story" class="btn-primary">Begin Our Story <i class="ri-heart-fill"></i></a>
+                <a href="#letters" class="btn-secondary">Open A Letter <i class="ri-mail-heart-line"></i></a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <i class="ri-arrow-down-s-line"></i>
+        </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 4.3 OUR STORY - ANIMATED TIMELINE -->
+    <!-- ===================================================== -->
+    <section id="story">
+        <div class="section-container">
+            <div class="section-heading">
+                <span class="section-tag">Chapter One</span>
+                <h2 class="section-title">Our Story</h2>
+                <p class="section-subtitle">Every love story has a beginning. Ours just happened to be my absolute favorite.</p>
+            </div>
+
+            <div class="timeline-wrapper">
+                <div class="timeline-line"></div>
+                <div id="timelineProgressLine" class="timeline-line-progress"></div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card glass-card">
+                        <span class="chapter-badge">CHAPTER 01</span>
+                        <h3>The Hello</h3>
+                        <p>[Write your memory here: Every story starts with a simple hello. Neither of us knew how important that moment would become.]</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card glass-card">
+                        <span class="chapter-badge">CHAPTER 02</span>
+                        <h3>The Comfort</h3>
+                        <p>[Write your memory here: Somewhere between late-night calls and endless talks, you slowly became my comfort place.]</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card glass-card">
+                        <span class="chapter-badge">CHAPTER 03</span>
+                        <h3>The Realization</h3>
+                        <p>[Write your memory here: There wasn't just one moment. I woke up one day and realized you were everything I ever wanted.]</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card glass-card">
+                        <span class="chapter-badge">CHAPTER 04</span>
+                        <h3>Us</h3>
+                        <p>[Write your memory here: Every smile, laugh, and shared glance built a bond stronger than anything else.]</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card glass-card">
+                        <span class="chapter-badge">CHAPTER 05</span>
+                        <h3>Forever</h3>
+                        <p>[Write your memory here: Looking at you, I see all my favorite tomorrows. This is only the beginning.]</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 4.4 MEMORIES SECTION -->
+    <!-- ===================================================== -->
+    <section id="memories">
+        <div class="section-container">
+            <div class="section-heading">
+                <span class="section-tag">Favorite Moments</span>
+                <h2 class="section-title">Little Pieces Of Us</h2>
+                <p class="section-subtitle">Some memories aren't special because they're perfect. They're special because they're ours.</p>
+            </div>
+
+            <div class="memories-grid">
+                <div class="memory-card glass-card">
+                    <div class="memory-img-wrapper">
+                        <img id="photoboothImg" class="memory-img" src="images/IMG_20260617_235342_691.jpg" alt="Photobooth Memory">
+                    </div>
+                    <div class="memory-card-body">
+                        <i class="ri-camera-3-line memory-icon"></i>
+                        <h3 class="memory-title">Photobooth Strip</h3>
+                        <p class="memory-caption">One strip of photos, hundreds of unsaid feelings.</p>
+                    </div>
+                </div>
+
+                <div class="memory-card glass-card">
+                    <div class="memory-img-wrapper">
+                        <img class="memory-img" src="images/IMG_20260628_211101684_HDR.jpg" alt="Small Moments">
+                    </div>
+                    <div class="memory-card-body">
+                        <i class="ri-heart-3-fill memory-icon"></i>
+                        <h3 class="memory-title">Quiet Afternoons</h3>
+                        <p class="memory-caption">The little quiet moments that always became my favorite things.</p>
+                    </div>
+                </div>
+
+                <div class="memory-card glass-card">
+                    <div class="memory-img-wrapper">
+                        <img class="memory-img" src="images/IMG_20260712_143432348_HDR.jpg" alt="Unexpected Happiness">
+                    </div>
+                    <div class="memory-card-body">
+                        <i class="ri-sparkling-2-fill memory-icon"></i>
+                        <h3 class="memory-title">Unexpected Magic</h3>
+                        <p class="memory-caption">You weren't something I planned. You became everything I needed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 4.5 GALLERY - INTERACTIVE POLAROIDS -->
+    <!-- ===================================================== -->
+    <section id="gallery">
+        <div class="section-container">
+            <div class="section-heading">
+                <span class="section-tag">Chapter Two</span>
+                <h2 class="section-title">Our Polaroid Gallery</h2>
+                <p class="section-subtitle">Click any polaroid frame to inspect memories in full size.</p>
+            </div>
+
+            <!-- Dynamically populated by image-loader.js -->
+            <div id="galleryGrid" class="gallery-grid"></div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightboxModal" class="lightbox-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <button id="lightboxClose" class="lightbox-close" aria-label="Close Lightbox"><i class="ri-close-line"></i></button>
+        <button id="lightboxPrev" class="lightbox-nav lightbox-prev" aria-label="Previous Photo"><i class="ri-arrow-left-s-line"></i></button>
+        <button id="lightboxNext" class="lightbox-nav lightbox-next" aria-label="Next Photo"><i class="ri-arrow-right-s-line"></i></button>
+        
+        <div class="lightbox-content">
+            <img id="lightboxImg" class="lightbox-img" src="" alt="Polaroid View">
+            <div class="lightbox-caption-area">
+                <p id="lightboxCaption" class="lightbox-caption"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- 4.6 LOVE LETTERS -->
+    <!-- ===================================================== -->
+    <section id="letters">
+        <div class="section-container">
+            <div class="section-heading">
+                <span class="section-tag">Open When...</span>
+                <h2 class="section-title">Letters For You</h2>
+                <p class="section-subtitle">Four sealed notes written for moments when you need a gentle reminder of how much you are loved.</p>
+            </div>
+
+            <div class="letters-grid">
+                <div class="envelope-card glass-card" data-id="1">
+                    <span class="unread-dot"></span>
+                    <div class="glass-inner">
+                        <i class="ri-mail-heart-fill envelope-icon"></i>
+                        <h3 class="envelope-title">When You're Sad</h3>
+                        <span class="envelope-tag">Tap to Open</span>
+                    </div>
+                </div>
+
+                <div class="envelope-card glass-card" data-id="2">
+                    <span class="unread-dot"></span>
+                    <div class="glass-inner">
+                        <i class="ri-heart-2-fill envelope-icon"></i>
+                        <h3 class="envelope-title">When You Miss Me</h3>
+                        <span class="envelope-tag">Tap to Open</span>
+                    </div>
+                </div>
+
+                <div class="envelope-card glass-card" data-id="3">
+                    <span class="unread-dot"></span>
+                    <div class="glass-inner">
+                        <i class="ri-moon-clear-fill envelope-icon"></i>
+                        <h3 class="envelope-title">When You Can't Sleep</h3>
+                        <span class="envelope-tag">Tap to Open</span>
+                    </div>
+                </div>
+
+                <div class="envelope-card glass-card" data-id="4">
+                    <span class="unread-dot"></span>
+                    <div class="glass-inner">
+                        <i class="ri-emotion-happy-fill envelope-icon"></i>
+                        <h3 class="envelope-title">When You Need A Smile</h3>
+                        <span class="envelope-tag">Tap to Open</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Letter Reader Modal -->
+    <div id="letterModal" class="letter-modal" role="dialog">
+        <div class="letter-modal-paper">
+            <button id="letterModalClose" class="letter-modal-close" aria-label="Close Letter"><i class="ri-close-line"></i></button>
+            <h2 id="letterModalTitle" class="letter-modal-title"></h2>
+            <div id="letterModalBody" class="letter-modal-body"></div>
+            <div class="letter-modal-signature">Forever yours,<br>Ayush ❤️</div>
+        </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- 4.7 RELATIONSHIP COUNTER -->
+    <!-- ===================================================== -->
+    <section id="counter">
+        <div class="section-container">
+            <div class="section-heading">
+                <span class="section-tag">Since 21 June ❤️</span>
+                <h2 class="section-title">Every Second With You</h2>
+                <p class="section-subtitle">Time feels different when I'm with you. Every second counts.</p>
+            </div>
+
+            <div class="counter-grid">
+                <div class="counter-card glass-card">
+                    <span id="counterDays" class="counter-value" aria-live="polite">00</span>
+                    <span class="counter-label">Days</span>
+                </div>
+                <div class="counter-card glass-card">
+                    <span id="counterHours" class="counter-value" aria-live="polite">00</span>
+                    <span class="counter-label">Hours</span>
+                </div>
+                <div class="counter-card glass-card">
+                    <span id="counterMinutes" class="counter-value" aria-live="polite">00</span>
+                    <span class="counter-label">Minutes</span>
+                </div>
+                <div class="counter-card glass-card">
+                    <span id="counterSeconds" class="counter-value" aria-live="polite">00</span>
+                    <span class="counter-label">Seconds</span>
+                </div>
+            </div>
+
+            <p class="counter-footnote">"And every single second has been worth it."</p>
+        </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 4.8 FUTURE BUCKET LIST CARDS -->
+    <!-- ===================================================== -->
+    <section id="future">
+        <div class="section-container">
+            <div class="section-heading">
+                <span class="section-tag">Chapter Three</span>
+                <h2 class="section-title">Places I Can't Wait To Go With You</h2>
+                <p class="section-subtitle">There are so many memories that haven't happened yet. I can't wait to make them with you.</p>
+            </div>
+
+            <div class="future-grid">
+                <div class="future-card glass-card">
+                    <div class="future-icon"><i class="ri-sun-line"></i></div>
+                    <h3 class="future-title">Beach Days</h3>
+                    <p class="future-desc">Watching sunsets, holding your hand by the shore, and collecting seashells together.</p>
+                </div>
+
+                <div class="future-card glass-card">
+                    <div class="future-icon"><i class="ri-cup-line"></i></div>
+                    <h3 class="future-title">Coffee Dates</h3>
+                    <p class="future-desc">Quiet rainy mornings in cute cafes talking about everything and nothing.</p>
+                </div>
+
+                <div class="future-card glass-card">
+                    <div class="future-icon"><i class="ri-book-open-line"></i></div>
+                    <h3 class="future-title">Bookstores</h3>
+                    <p class="future-desc">Browsing cozy old bookstores and picking books for each other.</p>
+                </div>
+
+                <div class="future-card glass-card">
+                    <div class="future-icon"><i class="ri-film-line"></i></div>
+                    <h3 class="future-title">Movie Nights</h3>
+                    <p class="future-desc">Blankets, popcorn, and staying up way too late watching comfort movies.</p>
+                </div>
+
+                <div class="future-card glass-card">
+                    <div class="future-icon"><i class="ri-plane-line"></i></div>
+                    <h3 class="future-title">Travel Anywhere</h3>
+                    <p class="future-desc">It honestly doesn't matter where. As long as I'm discovering the world with you.</p>
+                </div>
+
+                <div class="future-card glass-card">
+                    <div class="future-icon"><i class="ri-home-heart-line"></i></div>
+                    <h3 class="future-title">Cozy Home</h3>
+                    <p class="future-desc">Building our own little sanctuary filled with warmth, music, and laughter.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 4.9 SECRET MESSAGE -->
+    <!-- ===================================================== -->
+    <section id="secret">
+        <div class="section-container">
+            <div class="secret-container glass-card">
+                <span class="section-tag">Hidden Surprise</span>
+                <h2 class="section-title">Tap the Heart 5 Times</h2>
+                <p class="section-subtitle">Something special is waiting inside...</p>
+
+                <button id="secretHeartBtn" class="secret-heart-btn" aria-label="Secret Heart Button">❤️</button>
+                <div id="secretCountText" class="secret-progress">0 / 5 Clicks</div>
+
+                <div id="secretRevealedCard" class="secret-revealed-card">
+                    <h3 class="secret-revealed-title">You Found It! ✨</h3>
+                    <p class="secret-revealed-text">"You are my absolute favorite thought in the morning and my sweetest dream at night. Thank you for being my person, my best friend, and my home. Happy Girlfriend's Day, Tanya!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 4.10 ENDING SECTION -->
+    <!-- ===================================================== -->
+    <section id="ending">
+        <canvas id="fireworksCanvas"></canvas>
+
+        <div class="ending-container">
+            <div class="ending-photo-frame">
+                <img id="endingPhoto" class="ending-photo" src="" alt="Us Together">
+            </div>
+
+            <h2 class="ending-headline">Thank you for making ordinary days feel extraordinary.</h2>
+            <p class="ending-subline">"In every universe, I'd still choose you."</p>
+
+            <a href="#hero" class="restart-btn">Continue Our Story ❤️ <i class="ri-arrow-up-line"></i></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p class="footer-text">Made with ❤️ by Ayush for Tanya</p>
+        <p class="footer-sub">Happy Girlfriend's Day</p>
+    </footer>
+
+    <!-- Global Floating Hearts Container -->
+    <div id="heartContainer"></div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTopBtn" class="back-to-top" aria-label="Back to top"><i class="ri-arrow-up-s-line"></i></button>
+
+    <!-- External Libraries CDN (Pinned Versions) -->
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Main Entry Module -->
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
